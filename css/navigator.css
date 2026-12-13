@@ -3,8 +3,8 @@
     position: relative;
     background: linear-gradient(
         180deg,
-        #111111 0%,
-        #050505 100%
+        var(--bg-card) 0%,
+        var(--bg-darker) 100%
     );
     border-right: 2px solid var(--border-color);
     overflow: hidden;
@@ -44,11 +44,11 @@
 @keyframes flash {
     0%, 100% {
         opacity: 0.2;
-        box-shadow: 0 0 10px rgba(204, 0, 0, 0.2);
+        box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.2);
     }
     50% {
         opacity: 0.7;
-        box-shadow: 0 0 20px rgba(204, 0, 0, 0.6);
+        box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.6);
     }
 }
 
@@ -95,14 +95,15 @@
 .nav-photo img:hover {
     transform: scale(1.05);
     border-color: var(--color-accent);
-    box-shadow: 0 0 30px rgba(255, 77, 109, 0.45);
+    box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.45);
 }
 
 /* Contenedor de items de navegación */
 .nav-item-container {
     display: flex;
     flex-direction: column;
-    height: 55vh;
+    height: auto;
+    max-height: 42vh;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 0 1rem;
@@ -152,8 +153,8 @@
 .nav-item.active {
     background: linear-gradient(
         90deg,
-        rgba(204, 0, 0, 0.3) 0%,
-        rgba(204, 0, 0, 0.05) 100%
+        rgba(var(--primary-rgb), 0.3) 0%,
+        rgba(var(--primary-rgb), 0.05) 100%
     );
     color: var(--text-primary);
     border-color: var(--border-accent);
@@ -268,12 +269,12 @@
         justify-content: space-between;
         align-items: center;
         padding: 1rem 1.25rem;
-        background: linear-gradient(180deg, #111111 0%, #050505 100%);
+        background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-darker) 100%);
         border-bottom: 2px solid var(--border-color);
         position: sticky;
         top: 0;
         z-index: 1000;
-        box-shadow: 0 2px 20px rgba(204, 0, 0, 0.15);
+        box-shadow: 0 2px 20px rgba(var(--primary-rgb), 0.15);
     }
 
     .mobile-header-content {
@@ -288,7 +289,7 @@
         border-radius: 50%;
         object-fit: cover;
         border: 2px solid var(--color-primary);
-        box-shadow: 0 0 15px rgba(204, 0, 0, 0.3);
+        box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.3);
     }
 
     .mobile-info h3 {
@@ -371,7 +372,7 @@
         left: -100%;
         width: 280px;
         height: 100vh;
-        background: linear-gradient(180deg, #111111 0%, #050505 100%);
+        background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-darker) 100%);
         z-index: 999;
         transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         overflow-y: auto;
@@ -382,7 +383,7 @@
 
     .navigator-mobile.active {
         left: 0;
-        box-shadow: 10px 0 40px rgba(204, 0, 0, 0.15);
+        box-shadow: 10px 0 40px rgba(var(--primary-rgb), 0.15);
     }
 
     .mobile-nav-content {

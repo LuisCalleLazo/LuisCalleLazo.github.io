@@ -1,32 +1,76 @@
 /* ===================== Variables CSS — Paleta MSI Rojo/Negro/Rosa ===================== */
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
-:root {
-    /* Colores principales — MSI Dark Red */
-    --color-primary:       #cc0000;
-    --color-primary-dark:  #990000;
-    --color-primary-light: #ff3333;
-    /* Acento rosa — sutil pero notable */
-    --color-accent:        #ff4d6d;
-    --color-accent-light:  #ff6b84;
-    /* Fondos negros profundos */
-    --bg-dark:      #0a0a0a;
-    --bg-darker:    #050505;
-    --bg-card:      #111111;
-    --bg-card-hover:#1a0505;
-    /* Textos */
-    --text-primary:   #f0f0f0;
-    --text-secondary: #c8c8c8;
-    --text-muted:     #888888;
-    /* Bordes */
-    --border-color: #2a0a0a;
-    --border-accent: #3d0000;
-    /* Sombras */
+:root,
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    /* Terminal verde + cian */
+    --primary-rgb: 230, 40, 55;
+    --accent-rgb:  255, 94, 120;
+    --color-primary:       #e62837;
+    --color-primary-dark:  #a3101c;
+    --color-primary-light: #ff4d5a;
+    --color-accent:        #ff5e78;
+    --color-accent-light:  #ff8fa0;
+    --on-primary: #ffffff;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --bg-dark:      #0d0a0b;
+    --bg-darker:    #080607;
+    --bg-card:      #120d0f;
+    --bg-card-hover:#1d1014;
+    --bg-inset:     rgba(10, 6, 8, 0.7);
+    --bg-overlay:   rgba(10, 6, 8, 0.85);
+    --main-a: rgba(12, 8, 9, 0.98);
+    --main-b: rgba(7, 5, 6, 1);
+    --text-primary:   #f1eaec;
+    --text-secondary: #c4b8bc;
+    --text-muted:     #8a7a80;
+    --border-color:  #2a1519;
+    --border-accent: #4a1a22;
     --shadow-sm:   0 2px 8px  rgba(0, 0, 0, 0.5);
     --shadow-md:   0 4px 16px rgba(0, 0, 0, 0.6);
     --shadow-lg:   0 8px 32px rgba(0, 0, 0, 0.7);
-    --shadow-glow: 0 0 20px rgba(204, 0, 0, 0.35);
-    --shadow-glow-accent: 0 0 20px rgba(255, 77, 109, 0.25);
+    --grid-line: rgba(230, 40, 55, 0.055);
+    --term-bar: #0b0708;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --primary-rgb: 200, 16, 46;
+    --accent-rgb:  225, 29, 72;
+    --color-primary:       #c8102e;
+    --color-primary-dark:  #9b0c24;
+    --color-primary-light: #b30e28;
+    --color-accent:        #e11d48;
+    --color-accent-light:  #be123c;
+    --on-primary: #ffffff;
+    --ok: #059669;
+    --warn: #d97706;
+    --bg-dark:      #f6eff0;
+    --bg-darker:    #faf6f6;
+    --bg-card:      #ffffff;
+    --bg-card-hover:#fdecee;
+    --bg-inset:     rgba(246, 237, 239, 0.9);
+    --bg-overlay:   rgba(255, 255, 255, 0.9);
+    --main-a: rgba(250, 246, 246, 1);
+    --main-b: rgba(243, 233, 235, 1);
+    --text-primary:   #1c1114;
+    --text-secondary: #4f3c42;
+    --text-muted:     #86707a;
+    --border-color:  #ead9dc;
+    --border-accent: #f0a9b3;
+    --shadow-sm:   0 2px 8px  rgba(60, 20, 30, 0.08);
+    --shadow-md:   0 4px 16px rgba(60, 20, 30, 0.10);
+    --shadow-lg:   0 8px 32px rgba(60, 20, 30, 0.14);
+    --grid-line: rgba(200, 16, 46, 0.06);
+    --term-bar: #f1e3e6;
+}
+
+:root {
+    --shadow-glow: 0 0 20px rgba(var(--primary-rgb), 0.30);
+    --shadow-glow-accent: 0 0 20px rgba(var(--accent-rgb), 0.25);
+    --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
 }
 
 * {
@@ -41,6 +85,7 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 /* Scrollbar personalizado */
@@ -80,11 +125,10 @@ body {
     overflow-y: auto;
     overflow-x: hidden;
     padding: 2rem;
-    background: linear-gradient(
-        135deg,
-        rgba(10, 0, 0, 0.98) 0%,
-        rgba(5, 0, 0, 1) 100%
-    );
+    background:
+        linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(135deg, var(--main-a) 0%, var(--main-b) 100%);
 }
 
 /* Tablets (768px - 1024px) */

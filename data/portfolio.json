@@ -9,23 +9,30 @@
       "whatsapp": "https://wa.me/59178824516"
     }
   },
-
   "about": {
-    "description": "Desarrollador Backend apasionado por crear soluciones eficientes y escalables. Con experiencia en múltiples tecnologías y frameworks, me especializo en el desarrollo de sistemas robustos y APIs REST. Siempre en búsqueda de nuevos desafíos y oportunidades para aprender y crecer profesionalmente.",
     "interests": {
       "games": [
-        { "name": "Left 4 Dead",  "image": "assets/imgs/about/left4dead.png" },
-        { "name": "Warcraft III", "image": "assets/imgs/about/warcraftIII.png" }
+        {
+          "name": "Left 4 Dead",
+          "image": "assets/imgs/about/left4dead.png"
+        },
+        {
+          "name": "Warcraft III",
+          "image": "assets/imgs/about/warcraftIII.png"
+        }
       ],
-      "sports": ["Fútbol", "Natación"]
+      "sports": [
+        "Fútbol",
+        "Natación"
+      ]
     }
   },
-
   "projects": [
     {
       "title": "Pagina Web editable para Trading Bridge Solutions",
       "status": "Finalizado",
       "statusColor": "#10b981",
+      "duration": "5 días",
       "visibility": "Privado",
       "visibilityColor": "#cc0000",
       "description": "Pagina web de empresa con opcion de edicion en la pagina por google auth",
@@ -48,7 +55,10 @@
         }
       ],
       "link": "https://tradingbridgesolutions.com/",
-      "languages": ["React Ts", "Cloudinary"],
+      "languages": [
+        "React Ts",
+        "Cloudinary"
+      ],
       "features": [
         "Mini base de datos para crear, editar y eliminar los servicios",
         "Integración con Google Auth"
@@ -58,6 +68,7 @@
       "title": "Pagina Web para Cotel",
       "status": "Finalizado",
       "statusColor": "#10b981",
+      "duration": "5 días",
       "visibility": "Privado",
       "visibilityColor": "#cc0000",
       "description": "Pagina web de propuesta para la empresa (Fue usada por un tiempo)",
@@ -72,12 +83,15 @@
         }
       ],
       "link": "https://cotel-landing-page.cotel-sistemas2026.workers.dev/",
-      "languages": ["React Ts"]
+      "languages": [
+        "React Ts"
+      ]
     },
     {
       "title": "Sistema Contable Empresarial",
       "status": "En Desarrollo",
       "statusColor": "#f59e0b",
+      "duration": "7 meses",
       "visibility": "Privado",
       "visibilityColor": "#cc0000",
       "description": "Sistema completo de contabilidad empresarial con generación de estados financieros, integración con el Banco Central de Bolivia para obtención de UFVs y reportes avanzados.",
@@ -92,7 +106,12 @@
         }
       ],
       "link": "",
-      "languages": ["C#", "ASP.NET Core", "SQL Server", "Entity Framework"],
+      "languages": [
+        "C#",
+        "ASP.NET Core",
+        "SQL Server",
+        "Entity Framework"
+      ],
       "features": [
         "Desarrollo de estados financieros completos (balance general, estado de resultados, flujo de efectivo)",
         "Integración con BCB para obtención automática de Unidades de Fomento de Vivienda (UFVs)"
@@ -102,6 +121,7 @@
       "title": "Sistema de Campus Virtual",
       "status": "Finalizado",
       "statusColor": "#10b981",
+      "duration": "4 meses",
       "visibility": "Público",
       "visibilityColor": "#f59e0b",
       "description": "Plataforma educativa completa con reportes gráficos del progreso estudiantil, arquitectura MVC y APIs REST para integración con sistemas externos.",
@@ -116,7 +136,12 @@
         }
       ],
       "link": "",
-      "languages": ["C#", "ASP.NET MVC", "SQL Server", "JavaScript"],
+      "languages": [
+        "C#",
+        "ASP.NET MVC",
+        "SQL Server",
+        "JavaScript"
+      ],
       "features": [
         "Reportes con gráficas del progreso estudiantil",
         "Arquitectura MVC",
@@ -127,6 +152,7 @@
       "title": "Learning Management System (LMS)",
       "status": "",
       "statusColor": "",
+      "duration": "6 meses",
       "visibility": "Privado",
       "visibilityColor": "#cc0000",
       "description": "Sistema de gestión de aprendizaje con arquitectura de microservicios, reportes avanzados con gráficas y comunicación cliente-servidor de alta disponibilidad.",
@@ -137,7 +163,13 @@
         }
       ],
       "link": "",
-      "languages": ["C#", ".NET", "Docker", "RabbitMQ", "SQL Server"],
+      "languages": [
+        "C#",
+        ".NET",
+        "Docker",
+        "RabbitMQ",
+        "SQL Server"
+      ],
       "features": [
         "Reportes con gráficas avanzadas",
         "Arquitectura de Microservicios",
@@ -145,33 +177,10 @@
       ]
     },
     {
-      "title": "Videojuego de Carreras",
-      "status": "En Progreso",
-      "statusColor": "#f59e0b",
-      "visibility": "Público",
-      "visibilityColor": "#f59e0b",
-      "description": "Videojuego de carreras multijugador con mapa infinito generado proceduralmente y obstáculos dinámicos, desarrollado en Unity Engine.",
-      "images": [
-        {
-          "src": "assets/imgs/racing_1.png",
-          "description": "Gameplay — pista infinita con obstáculos dinámicos"
-        },
-        {
-          "src": "assets/imgs/racing_2.png",
-          "description": "Lobby multijugador para partidas con amigos"
-        }
-      ],
-      "link": "",
-      "languages": ["C#", "Unity Engine"],
-      "features": [
-        "Modo multijugador con amigos",
-        "Mapa infinito con obstáculos dinámicos"
-      ]
-    },
-    {
       "title": "Traductor de Lenguaje de Señas",
       "status": "",
       "statusColor": "",
+      "duration": "5 meses",
       "visibility": "Privado",
       "visibilityColor": "#cc0000",
       "description": "Sistema de inteligencia artificial para interpretar lenguaje de señas en tiempo real mediante reconocimiento de movimientos de manos usando visión por computadora.",
@@ -182,14 +191,18 @@
         }
       ],
       "link": "",
-      "languages": ["Python", "OpenCV", "TensorFlow", "MediaPipe"],
+      "languages": [
+        "Python",
+        "OpenCV",
+        "TensorFlow",
+        "MediaPipe"
+      ],
       "features": [
         "Algoritmos de IA para interpretación de movimientos",
         "Reconocimiento en tiempo real"
       ]
     }
   ],
-
   "technologies": [
     {
       "category": "Desarrollo Backend",
@@ -199,7 +212,10 @@
           "name": "ASP.NET Core",
           "logo": "https://www.google.com/s2/favicons?domain=dotnet.microsoft.com&sz=256",
           "gallery": [
-            { "src": "assets/imgs/dotnet_work_1.png", "description": "API REST con ASP.NET Core — Sistema Contable" }
+            {
+              "src": "assets/imgs/dotnet_work_1.png",
+              "description": "API REST con ASP.NET Core — Sistema Contable"
+            }
           ]
         },
         {
@@ -246,13 +262,20 @@
             }
           ]
         },
-
         {
           "name": "React",
           "logo": "https://www.google.com/s2/favicons?domain=es.react.dev/&sz=256",
           "gallery": [
-            { "src": "assets/imgs/flutter_work_1.png", "description": "App móvil con Flutter — módulo de autenticación" }
+            {
+              "src": "assets/imgs/flutter_work_1.png",
+              "description": "App móvil con Flutter — módulo de autenticación"
+            }
           ]
+        },
+        {
+          "name": "Next.js",
+          "logo": "https://www.google.com/s2/favicons?domain=nextjs.org&sz=256",
+          "gallery": []
         }
       ]
     },
@@ -326,7 +349,10 @@
           "name": "draw.io",
           "logo": "https://www.google.com/s2/favicons?domain=app.diagrams.net&sz=256",
           "gallery": [
-            { "src": "assets/imgs/drawio_1.png", "description": "Diagrama de arquitectura de microservicios — LMS" }
+            {
+              "src": "assets/imgs/drawio_1.png",
+              "description": "Diagrama de arquitectura de microservicios — LMS"
+            }
           ]
         },
         {
@@ -344,7 +370,10 @@
           "name": "Unity Engine",
           "logo": "https://www.google.com/s2/favicons?domain=unity.com&sz=256",
           "gallery": [
-            { "src": "assets/imgs/unity_1.png", "description": "Escena del videojuego de carreras — mapa infinito" }
+            {
+              "src": "assets/imgs/unity_1.png",
+              "description": "Escena del videojuego de carreras — mapa infinito"
+            }
           ]
         },
         {
@@ -360,7 +389,6 @@
       ]
     }
   ],
-
   "education": {
     "universities": [
       {
@@ -397,14 +425,27 @@
             "src": "assets/imgs/education/reconocimiento_ratland.jpeg",
             "description": "Reconocimiento pro juego Ratland en mobile"
           }
-        ]
+        ],
+        "period": {
+          "start": "2021-02",
+          "end": "2026-12",
+          "current": true,
+          "endLabel": "Egreso 2026"
+        },
+        "title": {
+          "name": "Ingeniero de Sistemas",
+          "obtained": false,
+          "date": ""
+        }
       }
     ],
     "courses": [
       {
         "platform": "Pasantia Sistemas Cotel",
         "description": "Practica de bases de datos y sistema multiusuario",
-        "gallery": ["assets/imgs/education/certificado_cotel.jpg"]
+        "gallery": [
+          "assets/imgs/education/certificado_cotel.jpg"
+        ]
       },
       {
         "platform": "Udemy",
@@ -430,6 +471,68 @@
         "platform": "Píldoras Informáticas",
         "description": "Tutoriales y formación en múltiples lenguajes de programación",
         "gallery": []
+      }
+    ]
+  },
+  "stats": {
+    "title": "Stack que más uso",
+    "subtitle": "Nivel de uso real en proyectos (%)",
+    "tiers": [
+      {
+        "id": "daily",
+        "label": "Uso diario"
+      },
+      {
+        "id": "sometimes",
+        "label": "A veces"
+      },
+      {
+        "id": "learning",
+        "label": "Aprendiendo"
+      }
+    ],
+    "items": [
+      {
+        "name": "C# / .NET",
+        "value": 95,
+        "tier": "daily",
+        "logo": "https://www.google.com/s2/favicons?domain=dotnet.microsoft.com&sz=64"
+      },
+      {
+        "name": "Flutter",
+        "value": 85,
+        "tier": "daily",
+        "logo": "https://www.google.com/s2/favicons?domain=flutter.dev&sz=64"
+      },
+      {
+        "name": "Django (Python)",
+        "value": 35,
+        "tier": "sometimes",
+        "logo": "https://www.google.com/s2/favicons?domain=djangoproject.com&sz=64"
+      },
+      {
+        "name": "Unity",
+        "value": 30,
+        "tier": "sometimes",
+        "logo": "https://www.google.com/s2/favicons?domain=unity.com&sz=64"
+      },
+      {
+        "name": "Laravel (PHP)",
+        "value": 25,
+        "tier": "sometimes",
+        "logo": "https://www.google.com/s2/favicons?domain=laravel.com&sz=64"
+      },
+      {
+        "name": "React",
+        "value": 20,
+        "tier": "learning",
+        "logo": "https://www.google.com/s2/favicons?domain=react.dev&sz=64"
+      },
+      {
+        "name": "Next.js",
+        "value": 15,
+        "tier": "learning",
+        "logo": "https://www.google.com/s2/favicons?domain=nextjs.org&sz=64"
       }
     ]
   }

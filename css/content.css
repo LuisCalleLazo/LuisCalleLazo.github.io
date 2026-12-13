@@ -95,7 +95,7 @@ h3 {
 
 .section-content:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow-lg), 0 0 30px rgba(204, 0, 0, 0.1);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(var(--primary-rgb), 0.1);
     border-color: var(--border-accent);
 }
 
@@ -128,7 +128,7 @@ h3 {
     background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
     border-radius: 2px;
     flex-shrink: 0;
-    box-shadow: 0 0 8px rgba(204, 0, 0, 0.5);
+    box-shadow: 0 0 8px rgba(var(--primary-rgb), 0.5);
 }
 
 /* ---- Grid de items (juegos, etc.) ---- */
@@ -168,7 +168,7 @@ h3 {
 .projects-container h3 {
     padding: 0.75rem 1.25rem;
     margin: 0.5rem 0;
-    background: rgba(10, 0, 0, 0.6);
+    background: var(--bg-inset);
     border-left: 3px solid var(--color-primary);
     border-radius: 8px;
     transition: all 0.3s ease;
@@ -227,8 +227,8 @@ h3 {
 .lang-badge {
     display: inline-block;
     padding: 0.3rem 0.8rem;
-    background: rgba(204, 0, 0, 0.12);
-    border: 1px solid rgba(204, 0, 0, 0.35);
+    background: rgba(var(--primary-rgb), 0.12);
+    border: 1px solid rgba(var(--primary-rgb), 0.35);
     color: var(--color-primary-light);
     border-radius: 6px;
     font-size: 0.8rem;
@@ -239,9 +239,9 @@ h3 {
 }
 
 .lang-badge:hover {
-    background: rgba(204, 0, 0, 0.25);
+    background: rgba(var(--primary-rgb), 0.25);
     border-color: var(--color-primary);
-    box-shadow: 0 0 10px rgba(204, 0, 0, 0.2);
+    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.2);
 }
 
 /* ---- Link de proyecto ---- */
@@ -252,7 +252,7 @@ h3 {
     margin-top: 1rem;
     padding: 0.65rem 1.4rem;
     background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-    color: #ffffff;
+    color: var(--on-primary);
     border-radius: 8px;
     text-decoration: none;
     font-size: 0.9rem;
@@ -260,13 +260,13 @@ h3 {
     letter-spacing: 0.05em;
     transition: all 0.3s ease;
     border: 1px solid var(--color-primary);
-    box-shadow: 0 4px 15px rgba(204, 0, 0, 0.25);
+    box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.25);
 }
 
 .project-link-btn:hover {
     background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(204, 0, 0, 0.4);
+    box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.4);
     border-color: var(--color-accent);
 }
 
@@ -275,7 +275,7 @@ h3 {
     display: inline-block;
     padding: 0.3rem 0.8rem;
     background: var(--color-primary);
-    color: #fff;
+    color: var(--on-primary);
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;

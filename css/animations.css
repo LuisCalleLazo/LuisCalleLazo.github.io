@@ -54,8 +54,8 @@
 
 /* Animación de aparición escalonada */
 .stagger-item {
-    opacity: 0;
-    animation: staggerFadeIn 0.5s ease-out forwards;
+    /* 'backwards': no deja transform/opacity fijados al terminar, así el hover funciona */
+    animation: staggerFadeIn 0.5s ease-out backwards;
 }
 
 .stagger-item:nth-child(1) { animation-delay: 0.05s; }
@@ -73,8 +73,8 @@
 
 /* Glow pulse para elementos activos */
 @keyframes glowPulse {
-    0%, 100% { box-shadow: 0 0 10px rgba(204, 0, 0, 0.3); }
-    50%       { box-shadow: 0 0 25px rgba(204, 0, 0, 0.6); }
+    0%, 100% { box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.3); }
+    50%       { box-shadow: 0 0 25px rgba(var(--primary-rgb), 0.6); }
 }
 
 /* Scan line effect decorativo */

@@ -5,7 +5,7 @@
  * =======================================================================================*/
 
 const PORTFOLIO_JSON = 'data/portfolio.json';
-const MIN_LOADER_TIME = 1500; // ms
+const MIN_LOADER_TIME = 2300; // ms
 
 let portfolioData   = null;
 let loaderStartTime = Date.now();
@@ -16,6 +16,7 @@ window.activeSectionIndex = null;
 
 /* ===== Fallback integrado por si se abre mediante file:// (CORS restrictivo) ===== */
 const FALLBACK_PORTFOLIO = {
+  "stats": {"title": "Stack que más uso", "subtitle": "Nivel de uso real en proyectos (%)", "tiers": [{"id": "daily", "label": "Uso diario"}, {"id": "sometimes", "label": "A veces"}, {"id": "learning", "label": "Aprendiendo"}], "items": [{"name": "C# / .NET", "value": 95, "tier": "daily", "logo": "https://www.google.com/s2/favicons?domain=dotnet.microsoft.com&sz=64"}, {"name": "Flutter", "value": 85, "tier": "daily", "logo": "https://www.google.com/s2/favicons?domain=flutter.dev&sz=64"}, {"name": "Django (Python)", "value": 35, "tier": "sometimes", "logo": "https://www.google.com/s2/favicons?domain=djangoproject.com&sz=64"}, {"name": "Unity", "value": 30, "tier": "sometimes", "logo": "https://www.google.com/s2/favicons?domain=unity.com&sz=64"}, {"name": "Laravel (PHP)", "value": 25, "tier": "sometimes", "logo": "https://www.google.com/s2/favicons?domain=laravel.com&sz=64"}, {"name": "React", "value": 20, "tier": "learning", "logo": "https://www.google.com/s2/favicons?domain=react.dev&sz=64"}, {"name": "Next.js", "value": 15, "tier": "learning", "logo": "https://www.google.com/s2/favicons?domain=nextjs.org&sz=64"}]},
   "profile": {
     "name": "Luis Calle Lazo",
     "title": "Desarrollador Backend",
@@ -401,19 +402,23 @@ function renderAbout(container) {
     if (!portfolioData) return loading(container);
     const { about, profile } = portfolioData;
 
-    const gamesHTML = (about.interests.games || []).map(g => `
-        <div class="interest-card">
-            <img src="${g.image}" alt="${g.name}" onerror="this.style.display='none'" />
-            <h3 style="text-align:center;margin-top:0.5rem">${g.name}</h3>
-        </div>
+    const gamesHTML = (about.interests.games || []).map((g, i) => `
+        <figure class="game-card" style="--i:${i}">
+            <img src="${g.image}" alt="${g.name}" loading="lazy" onerror="this.closest('.game-card').classList.add('no-img');this.remove()" />
+            <figcaption>
+                <span class="game-tag"><i class="bi bi-play-fill"></i> player_${String(i + 1).padStart(2, '0')}</span>
+                <strong>${g.name}</strong>
+            </figcaption>
+        </figure>
     `).join('');
 
-    const sportsHTML = (about.interests.sports || []).map(s => `
-        <h3>
-            <i class="bi bi-circle-fill" style="font-size:0.45rem;color:var(--color-primary);margin-right:0.5rem;vertical-align:middle"></i>
-            ${s}
-        </h3>
-    `).join('');
+    const sportIcons = { 'fútbol':'bi-dribbble', 'futbol':'bi-dribbble', 'natación':'bi-water', 'natacion':'bi-water',
+                         'basquet':'bi-trophy', 'básquet':'bi-trophy', 'ciclismo':'bi-bicycle', 'gimnasio':'bi-lightning-charge' };
+    const sportsHTML = (about.interests.sports || []).map(sp => {
+        const name = typeof sp === 'string' ? sp : sp.name;
+        const icon = (typeof sp === 'object' && sp.icon) || sportIcons[name.toLowerCase()] || 'bi-lightning-charge';
+        return `<div class="sport-chip"><i class="bi ${icon}"></i><span>${name}</span></div>`;
+    }).join('');
 
     container.innerHTML = `
         <div class="about-container">
@@ -422,25 +427,74 @@ function renderAbout(container) {
                 <h2>${profile.title}</h2>
             </div>
 
+            <!-- Pipeline CI/CD animado -->
+            <div class="pipeline" aria-hidden="true">
+                <div class="pl-stage" style="--i:0"><i class="bi bi-github"></i><b>commit</b><small></small></div>
+                <span class="pl-link"></span>
+                <div class="pl-stage" style="--i:1"><i class="bi bi-gitlab"></i><b>build</b><small></small></div>
+                <span class="pl-link"></span>
+                <div class="pl-stage" style="--i:2"><i class="bi bi-microsoft"></i><b>test</b><small></small></div>
+                <span class="pl-link"></span>
+                <div class="pl-stage" style="--i:3"><i class="bi bi-robot"></i><b>ai review</b><small></small></div>
+                <span class="pl-link"></span>
+                <div class="pl-stage" style="--i:4"><i class="bi bi-hdd-rack"></i><b>deploy</b><small></small></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-card-bar"><span class="d"></span><span class="d"></span><span class="d"></span><em>~/whoami</em></div>
+<pre><span class="p">$</span> whoami
+<span class="k">role</span>:   <span class="s">"${profile.title}"</span>
+<span class="k">focus</span>:  <span class="s">"APIs · arquitectura · CI/CD · automatización con IA"</span>
+<span class="k">status</span>: <span class="s">"open to work"</span>
+<span class="p">$</span> <span class="c"></span></pre>
+            </div>
+
             <div class="section-content stagger-item">
                 <div class="section-title">
                     <h2><i class="bi bi-person-badge"></i> Sobre Mí</h2>
                 </div>
-                <p style="color:var(--text-secondary);line-height:1.8">${about.description}</p>
+
+                <p style="color:var(--text-secondary);line-height:1.8">
+                  💻 <strong>Desarrollador Backend</strong> apasionado por construir soluciones
+                  <strong>eficientes, escalables y mantenibles</strong>.
+
+                  <br><br>
+
+                  🚀 Tengo experiencia en el desarrollo de <strong>APIs REST, sistemas empresariales
+                  y soluciones orientadas a procesos de negocio</strong>, trabajando con diferentes
+                  tecnologías, frameworks y bases de datos.
+
+                  <br><br>
+
+                  🧩 Me enfoco en crear <strong>arquitecturas sólidas, código limpio y soluciones
+                  confiables</strong>, buscando siempre optimizar procesos y resolver problemas
+                  de manera eficiente.
+
+                  <br><br>
+
+                  📚 Soy una persona curiosa y comprometida con el aprendizaje continuo, siempre
+                  explorando <strong>nuevas tecnologías y mejores prácticas</strong> para seguir
+                  creciendo como profesional.
+
+                  <br><br>
+
+                  🎯 Mi objetivo es transformar desafíos y necesidades de negocio en
+                  <strong>soluciones de software que generen valor</strong>.
+                </p>
             </div>
 
             <div class="section-content stagger-item">
                 <div class="section-title">
                     <h2><i class="bi bi-controller"></i> Videojuegos Favoritos</h2>
                 </div>
-                <div class="section-items">${gamesHTML}</div>
+                <div class="games-grid">${gamesHTML}</div>
             </div>
 
             <div class="section-content stagger-item">
                 <div class="section-title">
                     <h2><i class="bi bi-trophy"></i> Deportes</h2>
                 </div>
-                <div>${sportsHTML}</div>
+                <div class="sports-row">${sportsHTML}</div>
             </div>
         </div>
     `;
@@ -471,11 +525,15 @@ function renderProjects(container) {
              <div class="feature-spacer"></div>`
         ).join('');
 
+        const durationBadge = p.duration
+            ? `<span class="duration-badge" title="Tiempo de desarrollo"><i class="bi bi-clock-history"></i> ${p.duration}</span>`
+            : '';
+
         return `
             <div class="section-content stagger-item">
                 <div class="section-title">
                     <h2>${p.title}</h2>
-                    ${visiBadge}${statusBadge}
+                    ${durationBadge}${visiBadge}${statusBadge}
                 </div>
                 ${p.description ? `<p class="project-description">${p.description}</p>` : ''}
                 ${imagesHTML}
@@ -492,6 +550,56 @@ function renderProjects(container) {
             ${projectsHTML}
         </div>
     `;
+}
+
+/* ---------- STATS (gráfica de uso, desde data/portfolio.json → "stats") ---------- */
+function buildStatsHTML() {
+    const st = portfolioData.stats;
+    if (!st || !(st.items || []).length) return '';
+    const tiers  = st.tiers || [];
+    const items  = [...st.items].sort((a, b) => b.value - a.value);
+    const total  = items.reduce((n, i) => n + i.value, 0) || 1;
+    const tierColor = { daily: 'var(--color-primary)', sometimes: 'var(--warn)', learning: 'var(--ok)' };
+
+    // Donut por nivel de uso (conic-gradient)
+    let acc = 0;
+    const segs = tiers.map(t => {
+        const sum = items.filter(i => i.tier === t.id).reduce((n, i) => n + i.value, 0);
+        const from = acc / total * 100; acc += sum;
+        return { t, sum, from, to: acc / total * 100 };
+    }).filter(x => x.sum > 0);
+    const gradient = segs.map(x => `${tierColor[x.t.id] || 'var(--color-accent)'} ${x.from}% ${x.to}%`).join(', ');
+
+    const legend = segs.map(x => `
+        <li><span class="dot" style="background:${tierColor[x.t.id] || 'var(--color-accent)'}"></span>
+            ${x.t.label} <b>${Math.round(x.sum / total * 100)}%</b></li>`).join('');
+
+    const bars = items.map((it, i) => `
+        <div class="stat-row" style="--v:${it.value}%;--c:${tierColor[it.tier] || 'var(--color-accent)'};--i:${i}">
+            <div class="stat-name">
+                ${it.logo ? `<img src="${it.logo}" alt="" loading="lazy" onerror="this.remove()" />` : ''}
+                <span>${it.name}</span>
+            </div>
+            <div class="stat-track"><div class="stat-fill"></div></div>
+            <span class="stat-val">${it.value}%</span>
+        </div>`).join('');
+
+    return `
+        <div class="section-content stagger-item stats-card">
+            <div class="section-title">
+                <h2><i class="bi bi-bar-chart-line-fill"></i> ${st.title || 'Estadísticas'}</h2>
+            </div>
+            <p class="stats-sub"># ${st.subtitle || ''}</p>
+            <div class="stats-layout">
+                <div class="stats-donut-wrap">
+                    <div class="stats-donut" style="background:conic-gradient(${gradient})">
+                        <div class="stats-donut-hole"><b>${items[0].name}</b><small>top stack</small></div>
+                    </div>
+                    <ul class="stats-legend">${legend}</ul>
+                </div>
+                <div class="stats-bars">${bars}</div>
+            </div>
+        </div>`;
 }
 
 /* ---------- TECHNOLOGIES ---------- */
@@ -545,12 +653,64 @@ function renderTechnologies(container) {
     container.innerHTML = `
         <div class="tecnologies-container">
             <h1 style="margin-bottom:2rem"><i class="bi bi-tools"></i> Tecnologías y Herramientas</h1>
+            ${buildStatsHTML()}
             ${sectionsHTML}
         </div>
     `;
 }
 
 /* ---------- EDUCATION ---------- */
+/* ---------- Línea de tiempo académica (datos: education.universities[].period / .title) ---------- */
+const MONTHS_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function fmtYM(ym) {
+    const [y, m] = String(ym).split('-');
+    return m ? `${MONTHS_ES[parseInt(m, 10) - 1]} ${y}` : y;
+}
+function buildTimelineHTML(u) {
+    const per = u.period;
+    if (!per || !per.start) return '';
+    const ym = v => { const [y, m] = String(v).split('-').map(Number); return y * 12 + ((m || 12) - 1); };
+    const now = new Date();
+    const t0 = ym(per.start), t1 = ym(per.end || per.start);
+    const cur = now.getFullYear() * 12 + now.getMonth();
+    const raw = t1 > t0 ? (cur - t0) / (t1 - t0) : 1;
+    // Mientras no esté egresado, nunca se llena al 100 % (la meta aún no se cumple)
+    const pct = Math.round(Math.min(per.current === false ? 1 : 0.97, Math.max(0, raw)) * 100);
+    const years = ((t1 - t0) / 12);
+    const yearsTxt = Number.isInteger(years) ? years : years.toFixed(1);
+
+    const t = u.title || {};
+    const got = !!t.obtained;
+    const titleName = t.name || 'Título profesional';
+
+    return `
+        <div class="edu-timeline" style="--p:${pct}%">
+            <div class="edu-tl-head">
+                <span><i class="bi bi-calendar3"></i> ${fmtYM(per.start)} → ${per.current === false ? fmtYM(per.end) : 'actualidad'}</span>
+                <span class="edu-tl-pct">${pct}% completado · ${yearsTxt} años</span>
+            </div>
+            <div class="edu-tl-track">
+                <div class="edu-tl-fill"></div>
+                <div class="edu-tl-now"><i class="bi bi-geo-alt-fill"></i><em>hoy</em></div>
+            </div>
+            <div class="edu-tl-steps">
+                <div class="edu-step done">
+                    <span class="edu-step-dot"><i class="bi bi-play-fill"></i></span>
+                    <b>Inicio</b><small>${fmtYM(per.start)}</small>
+                </div>
+                <div class="edu-step ${per.current === false ? 'done' : 'goal'}">
+                    <span class="edu-step-dot"><i class="bi bi-flag-fill"></i></span>
+                    <b>${per.endLabel || 'Egreso'}</b><small>${fmtYM(per.end)}</small>
+                </div>
+                <div class="edu-step ${got ? 'done' : 'locked'}">
+                    <span class="edu-step-dot"><i class="bi ${got ? 'bi-patch-check-fill' : 'bi-lock-fill'}"></i></span>
+                    <b>${titleName}</b>
+                    <small>${got ? (t.date ? fmtYM(t.date) : 'Obtenido') : 'próximamente'}</small>
+                </div>
+            </div>
+        </div>`;
+}
+
 function renderEducation(container) {
     if (!portfolioData) return loading(container);
     const { education } = portfolioData;
@@ -572,6 +732,7 @@ function renderEducation(container) {
                         <i class="bi bi-award" style="margin-right:0.4rem"></i>${u.degree}
                     </h3>
                     <p style="color:var(--text-muted);margin-left:2rem;margin-top:0.5rem">Semestre: ${u.semester}</p>
+                    ${buildTimelineHTML(u)}
                     <div style="margin-top:1.4rem;margin-left:1rem">${achievementsHTML}</div>
                     ${galHTML ? `
                         <div style="margin-top:1.2rem">

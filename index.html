@@ -7,6 +7,15 @@
         <meta name="description" content="Portafolio de Luis Calle Lazo, Desarrollador Backend especializado en ASP.NET, Django, Flutter y arquitecturas escalables." />
         <meta name="google-site-verification" content="l64vHEqrSzV9ab0WXgWeSq85H34u03-0qCs8gVDRCmg" />
 
+        <!-- Tema (antes de pintar, evita parpadeo) -->
+        <script>
+            (function () {
+                var t = localStorage.getItem("theme");
+                if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", t);
+            })();
+        </script>
+
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="assets/icons/logo.png" />
 
@@ -23,65 +32,50 @@
         <link rel="stylesheet" href="css/content.css" />
         <link rel="stylesheet" href="css/animations.css" />
         <link rel="stylesheet" href="css/dialog.css" />
+        <link rel="stylesheet" href="css/terminal.css" />
     </head>
     <body>
 
         <!-- ===== PANTALLA DE CARGA ===== -->
-        <div id="loader">
-            <!-- Partículas de fondo -->
-            <div class="loader-particles">
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-                <div class="loader-particle"></div>
-            </div>
+        <div id="loader" role="status" aria-label="Cargando portafolio">
+            <div class="ld-grid"></div>
+            <div class="ld-scan"></div>
 
-            <!-- Spinner + texto central -->
-            <div class="loader-wrapper">
-                <!-- Gradiente SVG -->
-                <svg width="0" height="0" style="position:absolute">
-                    <defs>
-                        <linearGradient id="redGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%"   stop-color="#cc0000" />
-                            <stop offset="50%"  stop-color="#ff4d6d" />
-                            <stop offset="100%" stop-color="#cc0000" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-
-                <!-- Track del círculo -->
-                <div class="loader-track"></div>
-
-                <!-- Arco giratorio SVG -->
-                <svg class="loader-spinner" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="90" cy="90" r="85" />
-                </svg>
-
-                <!-- Punto al final del arco -->
-                <div class="loader-dot"></div>
-
-                <!-- Texto central pulsante -->
-                <div class="loader-text">
-                    <span class="main-word">Software</span>
-                    <span class="sub-word">Dev Portfolio</span>
+            <div class="ld-stage">
+                <!-- Marca (con espacio generoso respecto al terminal) -->
+                <div class="ld-brand">
+                    <span class="ld-brand-main">Software</span>
+                    <span class="ld-brand-sub">Dev Portfolio</span>
                 </div>
-            </div>
 
-            <!-- Barras cyber decorativas -->
-            <div class="loader-cyber">
-                <div class="loader-cyber-bar"></div>
-                <div class="loader-cyber-bar"></div>
-                <div class="loader-cyber-bar"></div>
-                <div class="loader-cyber-bar"></div>
-                <div class="loader-cyber-bar"></div>
+                <!-- Terminal de arranque -->
+                <div class="ld-term">
+                    <div class="ld-bar">
+                        <span class="ld-dot r"></span><span class="ld-dot y"></span><span class="ld-dot g"></span>
+                        <span class="ld-bar-title">deynar@portfolio: ~</span>
+                    </div>
+                    <div class="ld-body">
+                        <div class="ld-line" style="--d:0.10s"><span class="ld-prompt">$</span> git clone portfolio.git</div>
+                        <div class="ld-line ok" style="--d:0.45s"><i class="bi bi-check2"></i> remotes: github · gitlab · azure devops</div>
+                        <div class="ld-line" style="--d:0.85s"><span class="ld-prompt">$</span> docker compose up -d</div>
+                        <div class="ld-line ok" style="--d:1.20s"><i class="bi bi-check2"></i> api · db · cache &nbsp;healthy</div>
+                        <div class="ld-line" style="--d:1.55s"><span class="ld-prompt">$</span> pipeline run --ai-review<span class="ld-caret"></span></div>
+
+                        <div class="ld-progress">
+                            <div class="ld-progress-track"><div class="ld-progress-fill"></div></div>
+                            <span class="ld-progress-pct"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapas del pipeline -->
+                <div class="ld-stages">
+                    <span class="ld-stage-item" style="--d:0.5s"><i class="bi bi-github"></i><em>github</em></span>
+                    <span class="ld-stage-item" style="--d:0.8s"><i class="bi bi-gitlab"></i><em>gitlab</em></span>
+                    <span class="ld-stage-item" style="--d:1.1s"><i class="bi bi-microsoft"></i><em>azure</em></span>
+                    <span class="ld-stage-item" style="--d:1.4s"><i class="bi bi-hdd-rack"></i><em>deploy</em></span>
+                    <span class="ld-stage-item" style="--d:1.7s"><i class="bi bi-robot"></i><em>ai</em></span>
+                </div>
             </div>
         </div>
         <!-- /PANTALLA DE CARGA -->
@@ -192,5 +186,7 @@
         <script src="js/navigator.js" charset="utf-8"></script>
         <script src="js/index.js" charset="utf-8"></script>
         <script src="js/mobile-menu.js" charset="utf-8"></script>
+        <script src="js/theme.js" charset="utf-8"></script>
+        <script src="js/effects.js" charset="utf-8"></script>
     </body>
 </html>
