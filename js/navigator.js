@@ -1,20 +1,46 @@
 /* ===================== Navigator — Menú lateral ===================== */
 
+/* path = URL real de cada sección (páginas generadas por scripts/build-pages.py) para que Google las indexe */
 const nav_items = [
-    { icon: "bi bi-file-person-fill", text: "Sobre mí",     html: "views/about.html"       },
-    { icon: "bi bi-folder2-open",     text: "Proyectos",     html: "views/projects.html"    },
-    { icon: "bi bi-tools",            text: "Tecnologías",   html: "views/tecnologies.html" },
-    { icon: "bi bi-mortarboard-fill", text: "Educación",     html: "views/education.html"   },
+    { icon: "bi bi-file-person-fill", text: "Sobre mí",     html: "views/about.html",       path: "./",               title: "Deynar Calle — Desarrollador Backend C# .NET y Flutter | Portafolio" },
+    { icon: "bi bi-folder2-open",     text: "Proyectos",     html: "views/projects.html",    path: "proyectos.html",   title: "Proyectos — Deynar Calle | Sistemas y APIs en C# .NET, Flutter y React" },
+    { icon: "bi bi-tools",            text: "Tecnologías",   html: "views/tecnologies.html", path: "tecnologias.html", title: "Tecnologías y stack — Deynar Calle | C#, .NET, Flutter, Django, React" },
+    { icon: "bi bi-mortarboard-fill", text: "Educación",     html: "views/education.html",   path: "educacion.html",   title: "Educación y formación — Deynar Calle | Ingeniería de Sistemas UNIFRANZ" },
 ];
+
+/* Sección según la URL actual (/proyectos.html, /proyectos, ...) */
+function sectionFromLocation() {
+    const base = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    const i = nav_items.findIndex(n => n.path.replace(/\.html$/, "") === base && base !== "");
+    return i >= 0 ? i + 1 : 1;
+}
+
+/* Navegación SPA con URL real (history API) */
+window.navTo = function (n, push = true) {
+    const it = nav_items[n - 1];
+    if (!it) return;
+    window.loadPage(it.html, n);
+    document.title = it.title;
+    if (push) { try { history.pushState({ n }, "", it.path); } catch (e) { /* file:// */ } }
+};
+
+window.navClick = function (ev, n) {
+    if (ev && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1)) return true; // abrir en pestaña nueva
+    if (ev) ev.preventDefault();
+    window.navTo(n);
+    return false;
+};
+
+window.addEventListener("popstate", () => window.navTo(sectionFromLocation(), false));
 
 let cont = 1;
 
 function addNavItem(icon, text, html) {
     const activeClass = cont === 1 ? " active" : "";
     const itemHTML = `
-        <div class="nav-item${activeClass}" onclick="loadPage('${html}', ${cont})">
+        <div class="nav-item${activeClass}" onclick="return navClick(event, ${cont})">
             <i class="${icon}"></i>
-            <button name="button">${text}</button>
+            <a class="nav-link" href="${nav_items[cont - 1].path}">${text}</a>
         </div>
     `;
     const desktopContainer = document.getElementById("nav-item-container");
@@ -66,11 +92,11 @@ function buildNavDesktop() {
 
     // Cargar la sección guardada DESPUÉS de un tick para que portfolio-loader.js
     // haya tenido oportunidad de instalar su override de loadPage
-    const savedPage = parseInt(localStorage.getItem("navItem")) || 1;
-    const pageIndex = Math.min(Math.max(savedPage, 1), nav_items.length);
+    // La sección inicial la define la URL (cada sección tiene su propia página indexable)
+    const pageIndex = sectionFromLocation();
 
     requestAnimationFrame(() => {
-        window.loadPage(nav_items[pageIndex - 1].html, pageIndex);
+        window.navTo(pageIndex, false);
     });
 }
 

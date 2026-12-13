@@ -176,7 +176,13 @@
     color: var(--color-accent-light);
 }
 
-.nav-item button {
+.nav-item a.nav-link {
+    text-decoration: none;
+    display: block;
+}
+
+.nav-item button,
+.nav-item a.nav-link {
     background: none;
     border: none;
     color: inherit;
